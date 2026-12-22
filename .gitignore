@@ -1,12 +1,21 @@
+
 node_modules/
 dist/
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Data and model files
 data/
 *.pt
+
+# IDE and OS files
 .DS_Store
 .idea/
 .vscode/

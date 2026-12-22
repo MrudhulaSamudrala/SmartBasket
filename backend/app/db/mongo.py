@@ -11,8 +11,21 @@ async def get_client() -> AsyncIOMotorClient:
     global _client
     if _client is None:
         settings = get_settings()
-        _client = AsyncIOMotorClient(settings.mongodb_uri)
+        _client = AsyncIOMotorClient(
+            settings.mongodb_uri,
+            serverSelectionTimeoutMS=settings.mongo_server_selection_timeout_ms,
+            connectTimeoutMS=settings.mongo_connect_timeout_ms,
+        )
     return _client
+
+
+async def ping_db() -> bool:
+    try:
+        client = await get_client()
+        await client.admin.command("ping")
+        return True
+    except Exception:
+        return False
 
 
 async def get_db() -> AsyncIOMotorDatabase:

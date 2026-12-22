@@ -1,0 +1,20 @@
+substitutions:
+  _REGION: us-central1
+  _AR_REPO: smartbasket
+  _IMAGE_NAME: smartbasket-backend
+  _TAG: latest
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - backend/Dockerfile
+      - --build-arg
+      - PRELOAD_HF_MODELS=true
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/${_IMAGE_NAME}:${_TAG}
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_AR_REPO}/${_IMAGE_NAME}:${_TAG}

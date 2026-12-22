@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const rawBaseUrl = (import.meta.env.VITE_API_URL || "").trim();
+
 const client = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "",
+  baseURL: rawBaseUrl.replace(/\/+$/, ""),
   timeout: 180000,
 });
 

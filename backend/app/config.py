@@ -18,11 +18,19 @@ class Settings(BaseSettings):
     # FAISS index path (persisted under data/)
     faiss_index_path: str = "data/faiss_index.bin"
     faiss_meta_path: str = "data/faiss_meta.json"
+    lstm_model_path: str = "data/price_lstm.pt"
 
     # DistilBERT sentiment
     sentiment_model: str = "distilbert-base-uncased-finetuned-sst-2-english"
 
+    # Production runtime & Atlas tuning
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origin_regex: str = ""
+    enable_scheduler: bool = True
+    alert_interval_minutes: int = 2
+    preload_models: bool = False
+    mongo_server_selection_timeout_ms: int = 10000
+    mongo_connect_timeout_ms: int = 10000
 
 
 @lru_cache

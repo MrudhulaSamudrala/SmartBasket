@@ -7,7 +7,7 @@ httpx==0.28.1
 
 # Data & DB
 motor==3.6.0
-pymongo==4.9.2
+pymongo[srv]==4.9.2
 numpy==1.26.4
 
 # AI / ML

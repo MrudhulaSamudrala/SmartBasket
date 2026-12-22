@@ -14,10 +14,11 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from app.config import get_settings
+
 _log = logging.getLogger(__name__)
 _lock = Lock()
 _model: Optional["PriceLSTM"] = None
-_state_path = Path("data/price_lstm.pt")
 
 
 class PriceLSTM(nn.Module):
@@ -36,14 +37,15 @@ def get_price_model(device: str = "cpu") -> PriceLSTM:
     with _lock:
         if _model is None:
             m = PriceLSTM()
-            if _state_path.exists():
-                m.load_state_dict(torch.load(_state_path, map_location=device, weights_only=True))
-                _log.info("Loaded LSTM weights from %s", _state_path)
+            state_path = Path(get_settings().lstm_model_path)
+            if state_path.exists():
+                m.load_state_dict(torch.load(state_path, map_location=device, weights_only=True))
+                _log.info("Loaded LSTM weights from %s", state_path)
             else:
                 torch.manual_seed(42)
                 for p in m.parameters():
                     nn.init.xavier_uniform_(p) if p.dim() > 1 else nn.init.zeros_(p)
-                _log.warning("No LSTM checkpoint at %s — using initialized weights (demo).", _state_path)
+                _log.warning("No LSTM checkpoint at %s — using initialized weights (demo).", state_path)
             m.eval()
             _model = m
         return _model

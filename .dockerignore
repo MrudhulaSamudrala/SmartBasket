@@ -1,0 +1,17 @@
+.git/
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+backend/.env
+frontend/.env
+data/
+backend/data/
+*.pt
+.DS_Store
+.idea/
+.vscode/
